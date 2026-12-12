@@ -1,0 +1,15 @@
+CREATE TABLE restaurants (
+  id BIGINT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(100) NOT NULL UNIQUE,
+  location VARCHAR(100) NOT NULL,
+  status VARCHAR(30) NOT NULL
+);
+CREATE TABLE food_items (
+  id BIGINT AUTO_INCREMENT PRIMARY KEY,
+  restaurant_id BIGINT NOT NULL,
+  name VARCHAR(100) NOT NULL,
+  price DECIMAL(10,2) NOT NULL CHECK (price > 0),
+  vegetarian BOOLEAN NOT NULL,
+  available BOOLEAN NOT NULL DEFAULT TRUE,
+  FOREIGN KEY (restaurant_id) REFERENCES restaurants(id)
+);
